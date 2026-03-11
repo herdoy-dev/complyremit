@@ -2,31 +2,10 @@
 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
+import { CountrySelector } from "@/components/ui/country-selector";
 import { ArrowRight } from "lucide-react";
 import type { CompanyDetailsData } from "@/schemas/onboard.schema";
-
-const countries = [
-  "United States",
-  "United Kingdom",
-  "Canada",
-  "Germany",
-  "France",
-  "Australia",
-  "Singapore",
-  "United Arab Emirates",
-  "India",
-  "Nigeria",
-  "South Africa",
-  "Brazil",
-];
 
 interface StepCompanyDetailsProps {
   data: CompanyDetailsData;
@@ -81,22 +60,11 @@ export function StepCompanyDetails({
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="country">Country</Label>
-          <Select
+          <Label>Country</Label>
+          <CountrySelector
             value={data.country}
             onValueChange={(value) => updateField("country", value)}
-          >
-            <SelectTrigger id="country" className="w-full">
-              <SelectValue placeholder="Select country" />
-            </SelectTrigger>
-            <SelectContent>
-              {countries.map((country) => (
-                <SelectItem key={country} value={country}>
-                  {country}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          />
         </div>
 
         <div className="space-y-2">

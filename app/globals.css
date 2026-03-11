@@ -115,6 +115,44 @@
   --sidebar-ring: oklch(0.715 0.143 215.221);
 }
 
+@keyframes onboard-float {
+  0% {
+    translate: 0 0;
+    scale: 1;
+    rotate: 0deg;
+  }
+  15% {
+    translate: 80px -60px;
+    scale: 1.08;
+    rotate: 15deg;
+  }
+  30% {
+    translate: -40px -100px;
+    scale: 0.92;
+    rotate: -10deg;
+  }
+  45% {
+    translate: -120px 30px;
+    scale: 1.12;
+    rotate: 25deg;
+  }
+  60% {
+    translate: 50px 80px;
+    scale: 0.88;
+    rotate: -20deg;
+  }
+  75% {
+    translate: 100px -30px;
+    scale: 1.05;
+    rotate: 10deg;
+  }
+  100% {
+    translate: 0 0;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+
 @keyframes blob-float {
   0%, 100% {
     translate: 0 0;
