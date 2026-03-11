@@ -99,7 +99,7 @@ export default function DashboardLayout({
           </button>
         </div>
 
-        <div className="mx-auto flex flex-1 flex-col max-w-3xl lg:max-w-5xl w-full px-4 py-8">
+        <div className="flex flex-1 flex-col w-full px-6 py-8">
           {children}
         </div>
       </main>

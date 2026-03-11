@@ -1,6 +1,22 @@
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
-import Image from "next/image";
+const features = [
+  {
+    title: "Global Payments, Simplified",
+    description:
+      "Send and receive stablecoin or fiat payments with seamless on-off ramps in 200+ countries.",
+  },
+  {
+    title: "Multi-Currency Accounts",
+    description:
+      "Open dedicated USD, EUR, GBP, and CAD accounts to hold and move funds like a local business.",
+  },
+  {
+    title: "Secure Wallet Infrastructure",
+    description:
+      "Access self-custodial, multichain wallets with institutional-grade compliance and security partners.",
+  },
+];
 
 export default async function AuthLayout({
   children,
@@ -14,31 +30,40 @@ export default async function AuthLayout({
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-muted/40">
-      <header className="flex h-16 items-center px-6 border-b bg-background">
-        <Image src="/logo.png" alt="Logo" width={36} height={30} />
-      </header>
-      <div className="relative flex flex-1 items-center justify-center px-4 overflow-hidden">
-        {/* Animated background blobs */}
+    <div className="flex min-h-screen">
+      {/* Left side — auth form */}
+      <div className="flex flex-1 flex-col items-center justify-center bg-background px-6 py-12">
+        <div className="w-full max-w-md">
+          {children}
+        </div>
+      </div>
+
+      {/* Right side — feature panel (hidden on mobile) */}
+      <div className="relative hidden w-1/2 flex-col items-center justify-center overflow-hidden bg-blue-100/70 px-12 dark:bg-blue-950/30 lg:flex">
+        {/* Decorative circles */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-primary/30 blur-3xl dark:bg-primary/20"
-          style={{ animation: "blob-float 12s ease-in-out infinite" }}
+          className="pointer-events-none absolute -top-20 right-0 h-72 w-72 rounded-full border-[16px] border-blue-200/60 dark:border-blue-800/40"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-20 top-1/3 h-64 w-64 rounded-full bg-cyan-400/25 blur-3xl dark:bg-cyan-400/15"
-          style={{ animation: "blob-float 16s ease-in-out infinite reverse" }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-16 left-1/3 h-56 w-56 rounded-full bg-teal-300/20 blur-3xl dark:bg-teal-500/15"
-          style={{ animation: "blob-float 14s ease-in-out infinite 2s" }}
+          className="pointer-events-none absolute -bottom-16 -right-16 h-80 w-80 rounded-full border-[16px] border-blue-200/60 dark:border-blue-800/40"
         />
 
-        {/* Glass card */}
-        <div className="relative z-10 w-full max-w-md p-8">
-          {children}
+        <div className="relative z-10 w-full max-w-md space-y-5">
+          {features.map((feature) => (
+            <div
+              key={feature.title}
+              className="rounded-xl bg-white/80 p-6 shadow-sm backdrop-blur dark:bg-white/10"
+            >
+              <h3 className="text-lg font-semibold text-foreground">
+                {feature.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                {feature.description}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </div>
