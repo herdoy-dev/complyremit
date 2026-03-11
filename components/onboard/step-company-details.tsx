@@ -10,6 +10,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
 import type { CompanyDetailsData } from "@/schemas/onboard.schema";
 
 const countries = [
@@ -50,13 +51,13 @@ export function StepCompanyDetails({
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div>
-        <h2 className="text-xl font-semibold">Company Details</h2>
+        <h2 className="text-lg font-semibold">Company Details</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Provide your company&apos;s basic information.
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="companyName">Company Name</Label>
           <Input
@@ -157,8 +158,11 @@ export function StepCompanyDetails({
         </div>
       </div>
 
-      <div className="flex justify-end">
-        <Button type="submit">Continue</Button>
+      <div className="flex justify-end pt-2">
+        <Button type="submit">
+          Continue
+          <ArrowRight className="ml-2 h-4 w-4" />
+        </Button>
       </div>
     </form>
   );

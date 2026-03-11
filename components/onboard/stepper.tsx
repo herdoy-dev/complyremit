@@ -4,10 +4,22 @@ import { cn } from "@/lib/utils";
 import { Check } from "lucide-react";
 
 const steps = [
-  { label: "Company Details" },
-  { label: "Questionnaire" },
-  { label: "Documents" },
-  { label: "Review & Submit" },
+  {
+    label: "Company Details",
+    description: "Basic company information",
+  },
+  {
+    label: "Questionnaire",
+    description: "Business & compliance info",
+  },
+  {
+    label: "Documents",
+    description: "Upload required files",
+  },
+  {
+    label: "Review & Submit",
+    description: "Confirm and submit",
+  },
 ];
 
 interface StepperProps {
@@ -16,54 +28,66 @@ interface StepperProps {
 
 export function Stepper({ currentStep }: StepperProps) {
   return (
-    <div className="flex items-center gap-2">
+    <nav className="flex flex-col gap-0">
       {steps.map((step, index) => {
         const isCompleted = index < currentStep;
         const isActive = index === currentStep;
+        const isLast = index === steps.length - 1;
 
         return (
-          <div key={step.label} className="flex items-center gap-2">
-            <div className="flex items-center gap-2">
+          <div key={step.label} className="flex gap-4">
+            {/* Circle + Connector line */}
+            <div className="flex flex-col items-center">
               <div
                 className={cn(
-                  "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 text-sm font-medium transition-colors",
+                  "relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 text-sm font-semibold transition-all duration-300",
                   isCompleted &&
-                    "border-primary bg-primary text-primary-foreground",
+                    "border-primary bg-primary text-primary-foreground shadow-sm",
                   isActive &&
-                    "border-primary text-primary",
+                    "border-primary bg-primary/10 text-primary shadow-[0_0_0_4px] shadow-primary/10",
                   !isCompleted &&
                     !isActive &&
-                    "border-muted-foreground/30 text-muted-foreground/50"
+                    "border-muted-foreground/20 bg-muted/50 text-muted-foreground/40"
                 )}
               >
-                {isCompleted ? (
-                  <Check className="h-4 w-4" />
-                ) : (
-                  index + 1
-                )}
+                {isCompleted ? <Check className="h-4 w-4" /> : index + 1}
               </div>
-              <span
+              {!isLast && (
+                <div
+                  className={cn(
+                    "w-0.5 flex-1 min-h-8 transition-colors duration-300",
+                    index < currentStep ? "bg-primary" : "bg-muted-foreground/15"
+                  )}
+                />
+              )}
+            </div>
+
+            {/* Label + Description */}
+            <div className={cn("pb-8", isLast && "pb-0")}>
+              <p
                 className={cn(
-                  "hidden text-sm font-medium sm:inline",
+                  "text-sm font-medium leading-9 transition-colors duration-300",
                   isActive && "text-foreground",
                   isCompleted && "text-foreground",
                   !isCompleted && !isActive && "text-muted-foreground/50"
                 )}
               >
                 {step.label}
-              </span>
-            </div>
-            {index < steps.length - 1 && (
-              <div
+              </p>
+              <p
                 className={cn(
-                  "h-px w-8 sm:w-12",
-                  index < currentStep ? "bg-primary" : "bg-muted-foreground/20"
+                  "text-xs transition-colors duration-300",
+                  isActive
+                    ? "text-muted-foreground"
+                    : "text-muted-foreground/40"
                 )}
-              />
-            )}
+              >
+                {step.description}
+              </p>
+            </div>
           </div>
         );
       })}
-    </div>
+    </nav>
   );
 }

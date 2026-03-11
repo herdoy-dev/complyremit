@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { FileText } from "lucide-react";
+import { FileText, ArrowLeft, Loader2, CheckCircle2 } from "lucide-react";
 import type { OnboardFormData } from "@/schemas/onboard.schema";
 
 interface ReviewRowProps {
@@ -12,9 +12,9 @@ interface ReviewRowProps {
 
 function ReviewRow({ label, value }: ReviewRowProps) {
   return (
-    <div className="flex justify-between gap-4 py-1.5 text-sm">
+    <div className="flex justify-between gap-4 py-2 text-sm">
       <span className="shrink-0 text-muted-foreground">{label}</span>
-      <span className="text-right font-medium">{value || "—"}</span>
+      <span className="text-right font-medium">{value || "\u2014"}</span>
     </div>
   );
 }
@@ -37,14 +37,14 @@ export function StepReview({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-semibold">Review & Submit</h2>
+        <h2 className="text-lg font-semibold">Review & Submit</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Please review your information before submitting.
         </p>
       </div>
 
-      <div className="space-y-4 rounded-lg border p-5">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+      <div className="space-y-1 rounded-lg border bg-muted/30 p-5">
+        <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           Company Details
         </h3>
         <ReviewRow label="Company Name" value={companyDetails.companyName} />
@@ -64,8 +64,8 @@ export function StepReview({
         )}
       </div>
 
-      <div className="space-y-4 rounded-lg border p-5">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+      <div className="space-y-1 rounded-lg border bg-muted/30 p-5">
+        <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           Questionnaire
         </h3>
         <ReviewRow label="Business Type" value={questionnaire.businessType} />
@@ -81,8 +81,8 @@ export function StepReview({
         />
       </div>
 
-      <div className="space-y-4 rounded-lg border p-5">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+      <div className="space-y-1 rounded-lg border bg-muted/30 p-5">
+        <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           Documents
         </h3>
         {[
@@ -93,22 +93,39 @@ export function StepReview({
           { label: "Proof of Address", file: documents.proofOfAddress },
           { label: "Director ID", file: documents.directorId },
         ].map(({ label, file }) => (
-          <div key={label} className="flex items-center gap-3 py-1 text-sm">
+          <div key={label} className="flex items-center gap-3 py-2 text-sm">
             <FileText className="h-4 w-4 shrink-0 text-muted-foreground" />
             <span className="text-muted-foreground">{label}:</span>
-            <span className="font-medium">{file?.name || "Not uploaded"}</span>
+            <span className="font-medium">
+              {file ? (
+                <span className="flex items-center gap-1.5">
+                  {file.name}
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+                </span>
+              ) : (
+                <span className="text-muted-foreground/60">Not uploaded</span>
+              )}
+            </span>
           </div>
         ))}
       </div>
 
       <Separator />
 
-      <div className="flex justify-between">
+      <div className="flex justify-between pt-2">
         <Button type="button" variant="outline" onClick={onBack}>
+          <ArrowLeft className="mr-2 h-4 w-4" />
           Back
         </Button>
         <Button onClick={onSubmit} disabled={isSubmitting}>
-          {isSubmitting ? "Submitting..." : "Submit Application"}
+          {isSubmitting ? (
+            <>
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              Submitting...
+            </>
+          ) : (
+            "Submit Application"
+          )}
         </Button>
       </div>
     </div>

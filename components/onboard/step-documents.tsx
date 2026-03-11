@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { Upload, FileText, X } from "lucide-react";
+import { Upload, FileText, X, ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { OnboardFormData } from "@/schemas/onboard.schema";
 
@@ -29,13 +29,13 @@ function FileUpload({
       <Label>{label}</Label>
       <p className="text-xs text-muted-foreground">{description}</p>
       {file ? (
-        <div className="flex items-center gap-3 rounded-lg border border-primary/20 bg-primary/5 px-4 py-3">
+        <div className="flex items-center gap-3 rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 transition-colors">
           <FileText className="h-5 w-5 shrink-0 text-primary" />
           <span className="min-w-0 flex-1 truncate text-sm">{file.name}</span>
           <button
             type="button"
             onClick={() => onSelect(null)}
-            className="shrink-0 rounded-md p-1 text-muted-foreground hover:text-foreground"
+            className="shrink-0 rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground"
           >
             <X className="h-4 w-4" />
           </button>
@@ -45,7 +45,7 @@ function FileUpload({
           type="button"
           onClick={() => inputRef.current?.click()}
           className={cn(
-            "flex w-full flex-col items-center gap-2 rounded-lg border-2 border-dashed px-6 py-8 text-center transition-colors",
+            "flex w-full flex-col items-center gap-2 rounded-lg border-2 border-dashed px-6 py-8 text-center transition-all",
             "hover:border-primary/40 hover:bg-muted/50"
           )}
         >
@@ -92,7 +92,7 @@ export function StepDocuments({
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div>
-        <h2 className="text-xl font-semibold">Company Documents</h2>
+        <h2 className="text-lg font-semibold">Company Documents</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Upload required documents for verification.
         </p>
@@ -123,11 +123,15 @@ export function StepDocuments({
         />
       </div>
 
-      <div className="flex justify-between">
+      <div className="flex justify-between pt-2">
         <Button type="button" variant="outline" onClick={onBack}>
+          <ArrowLeft className="mr-2 h-4 w-4" />
           Back
         </Button>
-        <Button type="submit">Continue</Button>
+        <Button type="submit">
+          Continue
+          <ArrowRight className="ml-2 h-4 w-4" />
+        </Button>
       </div>
     </form>
   );

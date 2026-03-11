@@ -10,6 +10,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { QuestionnaireData } from "@/schemas/onboard.schema";
 
 const businessTypes = [
@@ -69,13 +70,13 @@ export function StepQuestionnaire({
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div>
-        <h2 className="text-xl font-semibold">Questionnaire</h2>
+        <h2 className="text-lg font-semibold">Questionnaire</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Help us understand your business better.
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="businessType">Business Type</Label>
           <Select
@@ -160,11 +161,15 @@ export function StepQuestionnaire({
         </div>
       </div>
 
-      <div className="flex justify-between">
+      <div className="flex justify-between pt-2">
         <Button type="button" variant="outline" onClick={onBack}>
+          <ArrowLeft className="mr-2 h-4 w-4" />
           Back
         </Button>
-        <Button type="submit">Continue</Button>
+        <Button type="submit">
+          Continue
+          <ArrowRight className="ml-2 h-4 w-4" />
+        </Button>
       </div>
     </form>
   );
