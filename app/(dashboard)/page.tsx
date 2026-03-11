@@ -6,7 +6,7 @@ export default function DashboardPage() {
   const { user } = useUser();
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center text-center">
+    <div className="flex flex-1 flex-col">
       <h1 className="text-2xl font-bold">
         {user?.firstName ? `Welcome, ${user.firstName}!` : "Welcome!"}
       </h1>
