@@ -43,7 +43,7 @@ export function EmailVerificationForm({ email }: EmailVerificationFormProps) {
 
       if (signUpAttempt.status === "complete") {
         await setActive({ session: signUpAttempt.createdSessionId });
-        router.replace("/");
+        router.replace("/onboard");
       } else {
         toast.error("Verification could not be completed.");
       }

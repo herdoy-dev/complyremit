@@ -21,6 +21,11 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSlot,
+} from "@/components/ui/input-otp";
 import { OAuthButtons } from "@/components/oauth-buttons";
 import { OrDivider } from "@/components/or-divider";
 
@@ -109,15 +114,18 @@ export default function SignInPage() {
           subtitle="Enter the verification code sent to your email"
         />
         <div className="space-y-4">
-          <Input
-            type="text"
-            inputMode="numeric"
-            placeholder="Enter 6-digit code"
-            value={code}
-            onChange={(e) => setCode(e.target.value)}
-            maxLength={6}
-            autoFocus
-          />
+          <div className="flex flex-col items-center gap-2">
+            <InputOTP maxLength={6} value={code} onChange={setCode}>
+              <InputOTPGroup>
+                <InputOTPSlot index={0} />
+                <InputOTPSlot index={1} />
+                <InputOTPSlot index={2} />
+                <InputOTPSlot index={3} />
+                <InputOTPSlot index={4} />
+                <InputOTPSlot index={5} />
+              </InputOTPGroup>
+            </InputOTP>
+          </div>
           <Button
             className="w-full"
             size="lg"
